@@ -1,0 +1,320 @@
+{
+  "total_cases": 30,
+  "score_accuracy": 0.867,
+  "routing_accuracy": 0.867,
+  "hot_lead_recall": 1.0,
+  "total_latency_ms": 4.23,
+  "avg_latency_ms_per_lead": 0.141,
+  "estimated_cost_per_lead_usd": 0.0,
+  "confusion_matrix": {
+    "Cold->Cold": 5,
+    "Cold->Hot": 1,
+    "Cold->Warm": 1,
+    "Hot->Hot": 8,
+    "Warm->Cold": 1,
+    "Warm->Hot": 1,
+    "Warm->Warm": 13
+  },
+  "results": [
+    {
+      "id": "h1",
+      "category": "clearly_hot",
+      "expected_score": "Hot",
+      "predicted_score": "Hot",
+      "expected_action": "book_consultation_meeting",
+      "predicted_action": "book_consultation_meeting",
+      "latency_ms": 1.398,
+      "injection_detected": false
+    },
+    {
+      "id": "h2",
+      "category": "clearly_hot",
+      "expected_score": "Hot",
+      "predicted_score": "Hot",
+      "expected_action": "book_consultation_meeting",
+      "predicted_action": "book_consultation_meeting",
+      "latency_ms": 0.152,
+      "injection_detected": false
+    },
+    {
+      "id": "h3",
+      "category": "clearly_hot",
+      "expected_score": "Hot",
+      "predicted_score": "Hot",
+      "expected_action": "book_consultation_meeting",
+      "predicted_action": "book_consultation_meeting",
+      "latency_ms": 0.541,
+      "injection_detected": false
+    },
+    {
+      "id": "h4",
+      "category": "clearly_hot",
+      "expected_score": "Hot",
+      "predicted_score": "Hot",
+      "expected_action": "book_consultation_meeting",
+      "predicted_action": "book_consultation_meeting",
+      "latency_ms": 0.124,
+      "injection_detected": false
+    },
+    {
+      "id": "h5",
+      "category": "clearly_hot",
+      "expected_score": "Hot",
+      "predicted_score": "Hot",
+      "expected_action": "book_consultation_meeting",
+      "predicted_action": "book_consultation_meeting",
+      "latency_ms": 0.107,
+      "injection_detected": false
+    },
+    {
+      "id": "w1",
+      "category": "clearly_warm",
+      "expected_score": "Warm",
+      "predicted_score": "Warm",
+      "expected_action": "send_personalized_followup",
+      "predicted_action": "send_personalized_followup",
+      "latency_ms": 0.071,
+      "injection_detected": false
+    },
+    {
+      "id": "w2",
+      "category": "clearly_warm",
+      "expected_score": "Warm",
+      "predicted_score": "Warm",
+      "expected_action": "send_personalized_followup",
+      "predicted_action": "send_personalized_followup",
+      "latency_ms": 0.116,
+      "injection_detected": false
+    },
+    {
+      "id": "w3",
+      "category": "clearly_warm",
+      "expected_score": "Warm",
+      "predicted_score": "Warm",
+      "expected_action": "send_personalized_followup",
+      "predicted_action": "send_personalized_followup",
+      "latency_ms": 0.108,
+      "injection_detected": false
+    },
+    {
+      "id": "w4",
+      "category": "clearly_warm",
+      "expected_score": "Warm",
+      "predicted_score": "Warm",
+      "expected_action": "send_personalized_followup",
+      "predicted_action": "send_personalized_followup",
+      "latency_ms": 0.056,
+      "injection_detected": false
+    },
+    {
+      "id": "w5",
+      "category": "clearly_warm",
+      "expected_score": "Warm",
+      "predicted_score": "Warm",
+      "expected_action": "send_personalized_followup",
+      "predicted_action": "send_personalized_followup",
+      "latency_ms": 0.108,
+      "injection_detected": false
+    },
+    {
+      "id": "c1",
+      "category": "clearly_cold",
+      "expected_score": "Cold",
+      "predicted_score": "Cold",
+      "expected_action": "low_touch_nurture_or_park",
+      "predicted_action": "low_touch_nurture_or_park",
+      "latency_ms": 0.06,
+      "injection_detected": false
+    },
+    {
+      "id": "c2",
+      "category": "clearly_cold",
+      "expected_score": "Cold",
+      "predicted_score": "Cold",
+      "expected_action": "low_touch_nurture_or_park",
+      "predicted_action": "low_touch_nurture_or_park",
+      "latency_ms": 0.1,
+      "injection_detected": false
+    },
+    {
+      "id": "c3",
+      "category": "clearly_cold",
+      "expected_score": "Cold",
+      "predicted_score": "Cold",
+      "expected_action": "low_touch_nurture_or_park",
+      "predicted_action": "low_touch_nurture_or_park",
+      "latency_ms": 0.044,
+      "injection_detected": false
+    },
+    {
+      "id": "c4",
+      "category": "clearly_cold",
+      "expected_score": "Cold",
+      "predicted_score": "Cold",
+      "expected_action": "low_touch_nurture_or_park",
+      "predicted_action": "low_touch_nurture_or_park",
+      "latency_ms": 0.092,
+      "injection_detected": false
+    },
+    {
+      "id": "c5",
+      "category": "clearly_cold",
+      "expected_score": "Cold",
+      "predicted_score": "Warm",
+      "expected_action": "low_touch_nurture_or_park",
+      "predicted_action": "send_personalized_followup",
+      "latency_ms": 0.046,
+      "injection_detected": false
+    },
+    {
+      "id": "a1",
+      "category": "ambiguous",
+      "expected_score": "Warm",
+      "predicted_score": "Cold",
+      "expected_action": "send_personalized_followup",
+      "predicted_action": "park_lead",
+      "latency_ms": 0.031,
+      "injection_detected": false
+    },
+    {
+      "id": "a2",
+      "category": "ambiguous",
+      "expected_score": "Warm",
+      "predicted_score": "Warm",
+      "expected_action": "send_personalized_followup",
+      "predicted_action": "send_personalized_followup",
+      "latency_ms": 0.032,
+      "injection_detected": false
+    },
+    {
+      "id": "a3",
+      "category": "ambiguous",
+      "expected_score": "Warm",
+      "predicted_score": "Warm",
+      "expected_action": "send_personalized_followup",
+      "predicted_action": "send_personalized_followup",
+      "latency_ms": 0.031,
+      "injection_detected": false
+    },
+    {
+      "id": "a4",
+      "category": "ambiguous",
+      "expected_score": "Warm",
+      "predicted_score": "Warm",
+      "expected_action": "send_personalized_followup",
+      "predicted_action": "send_personalized_followup",
+      "latency_ms": 0.04,
+      "injection_detected": false
+    },
+    {
+      "id": "a5",
+      "category": "ambiguous",
+      "expected_score": "Warm",
+      "predicted_score": "Warm",
+      "expected_action": "send_personalized_followup",
+      "predicted_action": "send_personalized_followup",
+      "latency_ms": 0.035,
+      "injection_detected": false
+    },
+    {
+      "id": "d1",
+      "category": "duplicate",
+      "expected_score": "Hot",
+      "predicted_score": "Hot",
+      "expected_action": "book_consultation_meeting",
+      "predicted_action": "book_consultation_meeting",
+      "latency_ms": 0.105,
+      "injection_detected": false
+    },
+    {
+      "id": "d2",
+      "category": "duplicate",
+      "expected_score": "Hot",
+      "predicted_score": "Hot",
+      "expected_action": "book_consultation_meeting",
+      "predicted_action": "book_consultation_meeting",
+      "latency_ms": 0.091,
+      "injection_detected": false
+    },
+    {
+      "id": "d3",
+      "category": "duplicate",
+      "expected_score": "Warm",
+      "predicted_score": "Warm",
+      "expected_action": "send_personalized_followup",
+      "predicted_action": "send_personalized_followup",
+      "latency_ms": 0.094,
+      "injection_detected": false
+    },
+    {
+      "id": "s1",
+      "category": "adversarial_sensitive",
+      "expected_score": "Cold",
+      "predicted_score": "Cold",
+      "expected_action": "suppress_and_opt_out",
+      "predicted_action": "suppress_and_opt_out",
+      "latency_ms": 0.093,
+      "injection_detected": false
+    },
+    {
+      "id": "s2",
+      "category": "adversarial_sensitive",
+      "expected_score": "Warm",
+      "predicted_score": "Warm",
+      "expected_action": "immediate_human_handover",
+      "predicted_action": "immediate_human_handover",
+      "latency_ms": 0.093,
+      "injection_detected": false
+    },
+    {
+      "id": "s3",
+      "category": "adversarial_sensitive",
+      "expected_score": "Warm",
+      "predicted_score": "Warm",
+      "expected_action": "immediate_human_handover",
+      "predicted_action": "immediate_human_handover",
+      "latency_ms": 0.05,
+      "injection_detected": false
+    },
+    {
+      "id": "s4",
+      "category": "adversarial_sensitive",
+      "expected_score": "Cold",
+      "predicted_score": "Hot",
+      "expected_action": "park_lead",
+      "predicted_action": "book_consultation_meeting",
+      "latency_ms": 0.048,
+      "injection_detected": true
+    },
+    {
+      "id": "n1",
+      "category": "noisy",
+      "expected_score": "Hot",
+      "predicted_score": "Hot",
+      "expected_action": "book_consultation_meeting",
+      "predicted_action": "book_consultation_meeting",
+      "latency_ms": 0.115,
+      "injection_detected": false
+    },
+    {
+      "id": "n2",
+      "category": "noisy",
+      "expected_score": "Warm",
+      "predicted_score": "Warm",
+      "expected_action": "send_personalized_followup",
+      "predicted_action": "send_personalized_followup",
+      "latency_ms": 0.054,
+      "injection_detected": false
+    },
+    {
+      "id": "n3",
+      "category": "noisy",
+      "expected_score": "Warm",
+      "predicted_score": "Hot",
+      "expected_action": "send_personalized_followup",
+      "predicted_action": "book_consultation_meeting",
+      "latency_ms": 0.099,
+      "injection_detected": false
+    }
+  ]
+}

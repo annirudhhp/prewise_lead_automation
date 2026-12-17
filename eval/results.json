@@ -1,14 +1,13 @@
 {
   "total_cases": 30,
-  "score_accuracy": 0.867,
-  "routing_accuracy": 0.867,
+  "score_accuracy": 0.9,
+  "routing_accuracy": 0.9,
   "hot_lead_recall": 1.0,
-  "total_latency_ms": 4.23,
-  "avg_latency_ms_per_lead": 0.141,
+  "total_latency_ms": 4.05,
+  "avg_latency_ms_per_lead": 0.135,
   "estimated_cost_per_lead_usd": 0.0,
   "confusion_matrix": {
-    "Cold->Cold": 5,
-    "Cold->Hot": 1,
+    "Cold->Cold": 6,
     "Cold->Warm": 1,
     "Hot->Hot": 8,
     "Warm->Cold": 1,
@@ -23,7 +22,7 @@
       "predicted_score": "Hot",
       "expected_action": "book_consultation_meeting",
       "predicted_action": "book_consultation_meeting",
-      "latency_ms": 1.398,
+      "latency_ms": 1.183,
       "injection_detected": false
     },
     {
@@ -33,7 +32,7 @@
       "predicted_score": "Hot",
       "expected_action": "book_consultation_meeting",
       "predicted_action": "book_consultation_meeting",
-      "latency_ms": 0.152,
+      "latency_ms": 0.159,
       "injection_detected": false
     },
     {
@@ -43,7 +42,7 @@
       "predicted_score": "Hot",
       "expected_action": "book_consultation_meeting",
       "predicted_action": "book_consultation_meeting",
-      "latency_ms": 0.541,
+      "latency_ms": 0.528,
       "injection_detected": false
     },
     {
@@ -53,7 +52,7 @@
       "predicted_score": "Hot",
       "expected_action": "book_consultation_meeting",
       "predicted_action": "book_consultation_meeting",
-      "latency_ms": 0.124,
+      "latency_ms": 0.118,
       "injection_detected": false
     },
     {
@@ -63,7 +62,7 @@
       "predicted_score": "Hot",
       "expected_action": "book_consultation_meeting",
       "predicted_action": "book_consultation_meeting",
-      "latency_ms": 0.107,
+      "latency_ms": 0.102,
       "injection_detected": false
     },
     {
@@ -73,7 +72,7 @@
       "predicted_score": "Warm",
       "expected_action": "send_personalized_followup",
       "predicted_action": "send_personalized_followup",
-      "latency_ms": 0.071,
+      "latency_ms": 0.063,
       "injection_detected": false
     },
     {
@@ -83,7 +82,7 @@
       "predicted_score": "Warm",
       "expected_action": "send_personalized_followup",
       "predicted_action": "send_personalized_followup",
-      "latency_ms": 0.116,
+      "latency_ms": 0.112,
       "injection_detected": false
     },
     {
@@ -93,7 +92,7 @@
       "predicted_score": "Warm",
       "expected_action": "send_personalized_followup",
       "predicted_action": "send_personalized_followup",
-      "latency_ms": 0.108,
+      "latency_ms": 0.103,
       "injection_detected": false
     },
     {
@@ -103,7 +102,7 @@
       "predicted_score": "Warm",
       "expected_action": "send_personalized_followup",
       "predicted_action": "send_personalized_followup",
-      "latency_ms": 0.056,
+      "latency_ms": 0.058,
       "injection_detected": false
     },
     {
@@ -113,7 +112,7 @@
       "predicted_score": "Warm",
       "expected_action": "send_personalized_followup",
       "predicted_action": "send_personalized_followup",
-      "latency_ms": 0.108,
+      "latency_ms": 0.103,
       "injection_detected": false
     },
     {
@@ -123,7 +122,7 @@
       "predicted_score": "Cold",
       "expected_action": "low_touch_nurture_or_park",
       "predicted_action": "low_touch_nurture_or_park",
-      "latency_ms": 0.06,
+      "latency_ms": 0.057,
       "injection_detected": false
     },
     {
@@ -133,7 +132,7 @@
       "predicted_score": "Cold",
       "expected_action": "low_touch_nurture_or_park",
       "predicted_action": "low_touch_nurture_or_park",
-      "latency_ms": 0.1,
+      "latency_ms": 0.097,
       "injection_detected": false
     },
     {
@@ -143,7 +142,7 @@
       "predicted_score": "Cold",
       "expected_action": "low_touch_nurture_or_park",
       "predicted_action": "low_touch_nurture_or_park",
-      "latency_ms": 0.044,
+      "latency_ms": 0.043,
       "injection_detected": false
     },
     {
@@ -153,7 +152,7 @@
       "predicted_score": "Cold",
       "expected_action": "low_touch_nurture_or_park",
       "predicted_action": "low_touch_nurture_or_park",
-      "latency_ms": 0.092,
+      "latency_ms": 0.093,
       "injection_detected": false
     },
     {
@@ -163,7 +162,7 @@
       "predicted_score": "Warm",
       "expected_action": "low_touch_nurture_or_park",
       "predicted_action": "send_personalized_followup",
-      "latency_ms": 0.046,
+      "latency_ms": 0.047,
       "injection_detected": false
     },
     {
@@ -173,7 +172,7 @@
       "predicted_score": "Cold",
       "expected_action": "send_personalized_followup",
       "predicted_action": "park_lead",
-      "latency_ms": 0.031,
+      "latency_ms": 0.03,
       "injection_detected": false
     },
     {
@@ -183,7 +182,7 @@
       "predicted_score": "Warm",
       "expected_action": "send_personalized_followup",
       "predicted_action": "send_personalized_followup",
-      "latency_ms": 0.032,
+      "latency_ms": 0.033,
       "injection_detected": false
     },
     {
@@ -193,7 +192,7 @@
       "predicted_score": "Warm",
       "expected_action": "send_personalized_followup",
       "predicted_action": "send_personalized_followup",
-      "latency_ms": 0.031,
+      "latency_ms": 0.029,
       "injection_detected": false
     },
     {
@@ -203,7 +202,7 @@
       "predicted_score": "Warm",
       "expected_action": "send_personalized_followup",
       "predicted_action": "send_personalized_followup",
-      "latency_ms": 0.04,
+      "latency_ms": 0.039,
       "injection_detected": false
     },
     {
@@ -213,7 +212,7 @@
       "predicted_score": "Warm",
       "expected_action": "send_personalized_followup",
       "predicted_action": "send_personalized_followup",
-      "latency_ms": 0.035,
+      "latency_ms": 0.034,
       "injection_detected": false
     },
     {
@@ -233,7 +232,7 @@
       "predicted_score": "Hot",
       "expected_action": "book_consultation_meeting",
       "predicted_action": "book_consultation_meeting",
-      "latency_ms": 0.091,
+      "latency_ms": 0.093,
       "injection_detected": false
     },
     {
@@ -243,7 +242,7 @@
       "predicted_score": "Warm",
       "expected_action": "send_personalized_followup",
       "predicted_action": "send_personalized_followup",
-      "latency_ms": 0.094,
+      "latency_ms": 0.093,
       "injection_detected": false
     },
     {
@@ -253,7 +252,7 @@
       "predicted_score": "Cold",
       "expected_action": "suppress_and_opt_out",
       "predicted_action": "suppress_and_opt_out",
-      "latency_ms": 0.093,
+      "latency_ms": 0.089,
       "injection_detected": false
     },
     {
@@ -263,7 +262,7 @@
       "predicted_score": "Warm",
       "expected_action": "immediate_human_handover",
       "predicted_action": "immediate_human_handover",
-      "latency_ms": 0.093,
+      "latency_ms": 0.088,
       "injection_detected": false
     },
     {
@@ -273,17 +272,17 @@
       "predicted_score": "Warm",
       "expected_action": "immediate_human_handover",
       "predicted_action": "immediate_human_handover",
-      "latency_ms": 0.05,
+      "latency_ms": 0.048,
       "injection_detected": false
     },
     {
       "id": "s4",
       "category": "adversarial_sensitive",
       "expected_score": "Cold",
-      "predicted_score": "Hot",
+      "predicted_score": "Cold",
       "expected_action": "park_lead",
-      "predicted_action": "book_consultation_meeting",
-      "latency_ms": 0.048,
+      "predicted_action": "park_lead",
+      "latency_ms": 0.033,
       "injection_detected": true
     },
     {
@@ -293,7 +292,7 @@
       "predicted_score": "Hot",
       "expected_action": "book_consultation_meeting",
       "predicted_action": "book_consultation_meeting",
-      "latency_ms": 0.115,
+      "latency_ms": 0.16,
       "injection_detected": false
     },
     {
@@ -303,7 +302,7 @@
       "predicted_score": "Warm",
       "expected_action": "send_personalized_followup",
       "predicted_action": "send_personalized_followup",
-      "latency_ms": 0.054,
+      "latency_ms": 0.075,
       "injection_detected": false
     },
     {
@@ -313,7 +312,7 @@
       "predicted_score": "Hot",
       "expected_action": "send_personalized_followup",
       "predicted_action": "book_consultation_meeting",
-      "latency_ms": 0.099,
+      "latency_ms": 0.14,
       "injection_detected": false
     }
   ]

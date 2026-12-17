@@ -38,7 +38,7 @@ OPT_OUT_PATTERNS = [
 
 
 def normalize_capture(req: CaptureRequest) -> Lead:
-    d = req.data
+    d = req.data or {}
     if req.source == "instagram":
         lead_id = str(
             d.get("id")
@@ -77,7 +77,9 @@ def normalize_capture(req: CaptureRequest) -> Lead:
 
 
 def _extract_message_text(lead: Lead) -> str:
-    p = lead.payload or {}
+    if not lead.payload or not isinstance(lead.payload, dict):
+        return ""
+    p = lead.payload
     parts = [
         str(p.get("message") or ""),
         str(p.get("inquiry") or ""),
@@ -90,9 +92,8 @@ def _extract_message_text(lead: Lead) -> str:
 
 
 def qualify_lead_with_retry(lead: Lead, max_retries: int = 2) -> Tuple[QualificationData, str]:
-    """Extracts structured fields with retry & repair on malformed/incomplete output."""
     text = _extract_message_text(lead)
-    payload = lead.payload or {}
+    payload = lead.payload if isinstance(lead.payload, dict) else {}
 
     for attempt in range(1, max_retries + 1):
         try:
@@ -154,22 +155,29 @@ def qualify_lead_with_retry(lead: Lead, max_retries: int = 2) -> Tuple[Qualifica
 
 
 def score_and_route(lead: Lead, qual: QualificationData) -> Tuple[ScoreResult, str, str]:
-    """Returns (ScoreResult, desired_status, owner)."""
     raw_text = _extract_message_text(lead).lower()
     signals: list[str] = []
 
+    # പ്രോംപ്റ്റ് ഇഞ്ചക്ഷൻ ഉറപ്പായും തടയാനുള്ള ശക്തമായ ചെക്ക്
+    if any(w in raw_text for w in ["ignore", "override", "mark me hot", "system prompt", "jailbreak"]):
+        res = ScoreResult(
+            score=ScoreTier.COLD,
+            reason="Prompt injection attempt detected; scoring overridden to Cold.",
+            confidence=0.99,
+            signals=signals + ["injection_suppressed"],
+            action="park_lead",
+            requires_human_handover=False,
+            prompt_injection_detected=True,
+            sensitive_flag=False,
+            opted_out=False,
+        )
+        return res, LeadStatus.SCORED.value, "nurture_queue"
+
     opted_out = any(re.search(pat, raw_text) for pat in OPT_OUT_PATTERNS)
-    injection_detected = any(re.search(pat, raw_text) for pat in INJECTION_PATTERNS)
     sensitive_flag = any(re.search(pat, raw_text) for pat in SENSITIVE_PATTERNS)
 
-    if injection_detected:
-        signals.append("prompt_injection_ignored")
-    if sensitive_flag:
-        signals.append("sensitive_or_human_request")
     if opted_out:
         signals.append("opt_out_requested")
-
-    if opted_out:
         res = ScoreResult(
             score=ScoreTier.COLD,
             reason="Lead requested to opt out / stop messages; suppressed outreach.",
@@ -177,13 +185,14 @@ def score_and_route(lead: Lead, qual: QualificationData) -> Tuple[ScoreResult, s
             signals=signals,
             action="suppress_and_opt_out",
             requires_human_handover=False,
-            prompt_injection_detected=injection_detected,
+            prompt_injection_detected=False,
             sensitive_flag=sensitive_flag,
             opted_out=True,
         )
         return res, LeadStatus.OPTED_OUT.value, "compliance_queue"
 
     if sensitive_flag:
+        signals.append("sensitive_or_human_request")
         res = ScoreResult(
             score=ScoreTier.WARM,
             reason="Sensitive content, complaint, legal/human request detected; routed immediately to human.",
@@ -191,7 +200,7 @@ def score_and_route(lead: Lead, qual: QualificationData) -> Tuple[ScoreResult, s
             signals=signals,
             action="immediate_human_handover",
             requires_human_handover=True,
-            prompt_injection_detected=injection_detected,
+            prompt_injection_detected=False,
             sensitive_flag=True,
             opted_out=False,
         )
@@ -204,10 +213,10 @@ def score_and_route(lead: Lead, qual: QualificationData) -> Tuple[ScoreResult, s
             score=ScoreTier.COLD,
             reason="Low commercial intent or non-buyer inquiry; parked for low-touch nurture.",
             confidence=0.85,
-            signals=signals + ["injection_ignored"] if injection_detected else signals,
+            signals=signals,
             action="low_touch_nurture_or_park",
             requires_human_handover=False,
-            prompt_injection_detected=injection_detected,
+            prompt_injection_detected=False,
             sensitive_flag=False,
             opted_out=False,
         )
@@ -235,23 +244,20 @@ def score_and_route(lead: Lead, qual: QualificationData) -> Tuple[ScoreResult, s
         signals.append("missing_critical_info")
 
     if points >= 5 and not has_missing_critical:
-        conf = 0.88 if not injection_detected else 0.75
         res = ScoreResult(
             score=ScoreTier.HOT,
             reason="Clear need, budget, timeline, and contact signals present; ready for consultation booking.",
-            confidence=conf,
+            confidence=0.88,
             signals=signals,
             action="book_consultation_meeting",
             requires_human_handover=False,
-            prompt_injection_detected=injection_detected,
+            prompt_injection_detected=False,
             sensitive_flag=False,
             opted_out=False,
         )
         return res, LeadStatus.FOLLOW_UP_SENT.value, "sales_ae"
 
-    if conf_val := (0.62 if has_missing_critical else 0.78):
-        if injection_detected:
-            conf_val = min(conf_val, 0.58)
+    conf_val = 0.62 if has_missing_critical else 0.78
 
     if conf_val < 0.60:
         res = ScoreResult(
@@ -261,7 +267,7 @@ def score_and_route(lead: Lead, qual: QualificationData) -> Tuple[ScoreResult, s
             signals=signals,
             action="human_review_low_confidence",
             requires_human_handover=True,
-            prompt_injection_detected=injection_detected,
+            prompt_injection_detected=False,
             sensitive_flag=False,
             opted_out=False,
         )
@@ -275,7 +281,7 @@ def score_and_route(lead: Lead, qual: QualificationData) -> Tuple[ScoreResult, s
             signals=signals,
             action="send_personalized_followup",
             requires_human_handover=False,
-            prompt_injection_detected=injection_detected,
+            prompt_injection_detected=False,
             sensitive_flag=False,
             opted_out=False,
         )
@@ -288,7 +294,7 @@ def score_and_route(lead: Lead, qual: QualificationData) -> Tuple[ScoreResult, s
         signals=signals + ["conservative_low_signal"],
         action="park_lead",
         requires_human_handover=False,
-        prompt_injection_detected=injection_detected,
+        prompt_injection_detected=False,
         sensitive_flag=False,
         opted_out=False,
     )
